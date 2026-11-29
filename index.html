@@ -140,7 +140,7 @@ function lit(n){if(focus)return n===focus||focus.nb.has(n);if(fam!==null)return 
 function litL(l){if(focus)return l.a===focus||l.b===focus;if(fam!==null)return l.a.c===fam&&l.b.c===fam;return true}
 
 function draw(){
-  if(!W)return;
+  if(!W||!H||!Number.isFinite(W)||!Number.isFinite(H))return;
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
   const any=focus||fam!==null;
   const wob=(n,k)=>playing?Math.sin(T*.7+n.i*1.7+k)*.9:0;
