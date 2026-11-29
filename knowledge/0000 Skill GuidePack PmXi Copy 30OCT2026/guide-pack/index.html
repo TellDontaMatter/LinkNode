@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Guide Pack</title>
+<style>
+:root { --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --good:#3fb950; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,system-ui,sans-serif; }
+body { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+header, .wrap { padding:12px 14px; }
+h1 { margin:0; font-size:1.05rem; }
+p, label { color:var(--muted); font-size:.78rem; }
+h2 { margin:0 0 8px; font-size:.88rem; color:var(--text); }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; }
+textarea, input, button {
+  width:100%; font:inherit; font-size:16px; color:var(--text); background:#0d1117;
+  border:1px solid var(--border); border-radius:10px; padding:11px 10px;
+}
+textarea { min-height:90px; resize:vertical; }
+button { margin-top:8px; background:#1f6feb; border:0; font-weight:650; color:#fff; }
+button.secondary { background:#21262d; border:1px solid var(--border); }
+.row { display:flex; gap:8px; }
+.row > * { flex:1; }
+pre { white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,Menlo,monospace;
+  font-size:.8rem; background:#0d1117; border:1px solid var(--border); border-radius:10px; padding:10px; }
+.ok { color:var(--good); font-size:.78rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Guide Pack</h1>
+  <p>File + preloaded styleguide + WANT → blueprint, spec sheet, spec, prompt. Templates live in the page.</p>
+</header>
+<div class="wrap">
+  <div class="card">
+    <h2>WANT</h2>
+    <textarea id="want">build a tool that takes a file and can apply a preloaded reference to serve as the styleguide for the file. it also builds its own templates.</textarea>
+    <h2 style="margin-top:12px">File</h2>
+    <input id="fileName" placeholder="name.md" />
+    <input id="filePick" type="file" />
+    <textarea id="fileBody" placeholder="Paste file text or pick a file"></textarea>
+  </div>
+  <div class="card">
+    <h2>Styleguide (preloaded)</h2>
+    <textarea id="guide">Stated lines only. Missing slots do not exist.
+WANT is the product name.
+Do not invent poles, ban lists, or extra engines.
+Absence is the gate.
+Phone and PC web if the deliverable is a page.
+No prime-split. No number check.
+Templates the tool writes stay short and reusable.
+The prompt is for a blueprint and a specification sheet, plus the spec itself.</textarea>
+  </div>
+  <div class="card">
+    <h2>Templates</h2>
+    <label>blueprint</label>
+    <textarea id="tplBlueprint"># Blueprint
+
+WANT: {{WANT}}
+FILE: {{FILE_NAME}}
+
+## Build
+Make the smallest tool that matches WANT.
+Use the styleguide as the only style reference.
+
+## File in play
+{{FILE_EXCERPT}}</textarea>
+    <label>spec sheet</label>
+    <textarea id="tplSheet"># Specification sheet
+
+WANT: {{WANT}}
+FILE: {{FILE_NAME}}
+
+## Must
+- Take a file
+- Apply the preloaded styleguide
+- Keep and reuse templates
+- Emit blueprint prompt, specification sheet, and spec
+
+## Style lock
+{{GUIDE}}</textarea>
+    <label>spec</label>
+    <textarea id="tplSpec">WANT: {{WANT}}
+FILE: {{FILE_NAME}}
+GUIDE: styleguide
+OUT: blueprint + specification sheet + spec</textarea>
+    <button type="button" class="secondary" id="btnSaveTpl">Save templates in this browser</button>
+    <p class="ok" id="tplNote"></p>
+  </div>
+  <div class="card">
+    <button type="button" id="btnGo">Build prompt</button>
+    <h2 style="margin-top:12px">Prompt</h2>
+    <pre id="out">Put WANT. Optional file. Build prompt.</pre>
+    <div class="row">
+      <button type="button" class="secondary" id="btnCopy">Copy prompt</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const K = "guide-pack-templates-v1";
+  try {
+    const s = JSON.parse(localStorage.getItem(K) || "null");
+    if (s) {
+      if (s.blueprint) document.getElementById("tplBlueprint").value = s.blueprint;
+      if (s.sheet) document.getElementById("tplSheet").value = s.sheet;
+      if (s.spec) document.getElementById("tplSpec").value = s.spec;
+      if (s.guide) document.getElementById("guide").value = s.guide;
+    }
+  } catch (e) {}
+
+  document.getElementById("filePick").addEventListener("change", function (ev) {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    document.getElementById("fileName").value = f.name;
+    const reader = new FileReader();
+    reader.onload = function () { document.getElementById("fileBody").value = String(reader.result || ""); };
+    reader.readAsText(f);
+  });
+
+  function fill(tpl, map) {
+    return tpl.replace(/\{\{([A-Z_]+)\}\}/g, function (_, key) {
+      return map[key] != null ? map[key] : "";
+    });
+  }
+
+  function excerpt(t, n) {
+    t = String(t || "").trim();
+    return t.length <= n ? t : t.slice(0, n) + "\n…";
+  }
+
+  function build() {
+    const want = document.getElementById("want").value.trim();
+    if (!want) { document.getElementById("out").textContent = "Need WANT."; return ""; }
+    const map = {
+      WANT: want,
+      FILE_NAME: document.getElementById("fileName").value.trim() || "(none)",
+      FILE_EXCERPT: excerpt(document.getElementById("fileBody").value, 1200),
+      GUIDE: document.getElementById("guide").value.trim()
+    };
+    const blueprint = fill(document.getElementById("tplBlueprint").value, map);
+    const sheet = fill(document.getElementById("tplSheet").value, map);
+    const spec = fill(document.getElementById("tplSpec").value, map);
+    const prompt = [
+      "Build from this pack. Do not add slots.",
+      "",
+      spec.trim(),
+      "",
+      "--- blueprint ---",
+      blueprint.trim(),
+      "",
+      "--- specification sheet ---",
+      sheet.trim()
+    ].join("\n");
+    document.getElementById("out").textContent = prompt;
+    return prompt;
+  }
+
+  document.getElementById("btnGo").addEventListener("click", build);
+  document.getElementById("btnSaveTpl").addEventListener("click", function () {
+    localStorage.setItem(K, JSON.stringify({
+      blueprint: document.getElementById("tplBlueprint").value,
+      sheet: document.getElementById("tplSheet").value,
+      spec: document.getElementById("tplSpec").value,
+      guide: document.getElementById("guide").value
+    }));
+    document.getElementById("tplNote").textContent = "Templates saved in this browser.";
+  });
+  document.getElementById("btnCopy").addEventListener("click", async function () {
+    const t = build();
+    try { await navigator.clipboard.writeText(t); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

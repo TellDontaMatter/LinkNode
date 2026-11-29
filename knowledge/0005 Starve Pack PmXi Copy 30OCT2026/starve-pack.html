@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Starve Pack</title>
+<style>
+:root {
+  --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3;
+  --muted:#8b949e; --accent:#58a6ff; --good:#3fb950; --bad:#f85149;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,system-ui,sans-serif; }
+body { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+header { padding:12px 14px 8px; }
+header h1 { margin:0; font-size:1.05rem; }
+header p { margin:4px 0 0; color:var(--muted); font-size:.78rem; line-height:1.35; }
+#alive { margin:8px 14px 0; padding:8px 10px; border-radius:8px;
+  background:#0f2a1a; color:var(--good); font-size:.8rem; display:none; }
+#alive.err { background:#2a1214; color:#ffa198; display:block; }
+#alive.on { display:block; }
+nav { display:flex; gap:6px; padding:8px 14px; position:sticky; top:0;
+  background:var(--bg); z-index:5; border-bottom:1px solid var(--border); }
+nav button { flex:1; margin:0; padding:10px 8px; font-size:.85rem; }
+nav button.on { outline:2px solid var(--accent); }
+.view { display:none; padding:12px 14px 28px; }
+.view.on { display:block; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; }
+h2 { margin:0 0 8px; font-size:.88rem; }
+label { display:block; font-size:.75rem; color:var(--muted); margin:8px 0 4px; }
+input, select, textarea, button {
+  width:100%; font:inherit; font-size:16px; color:var(--text); background:#0d1117;
+  border:1px solid var(--border); border-radius:10px; padding:11px 10px;
+}
+textarea { min-height:110px; resize:vertical; }
+button { margin-top:8px; background:#1f6feb; border:0; font-weight:650; color:#fff; }
+button.secondary { background:#21262d; border:1px solid var(--border); }
+button.danger { background:#21262d; border:1px solid var(--bad); color:#ffa198; }
+.row { display:flex; gap:8px; }
+.row > * { flex:1; }
+pre, .out {
+  white-space:pre-wrap; word-break:break-word;
+  font-family:ui-monospace,Menlo,monospace; font-size:.8rem;
+  background:#0d1117; border:1px solid var(--border); border-radius:10px;
+  padding:10px; margin:8px 0 0; min-height:2.2em;
+}
+.meta { color:var(--muted); font-size:.75rem; margin-top:6px; }
+.good { color:var(--good); } .bad { color:var(--bad); }
+.item { border:1px solid var(--border); border-radius:10px; padding:10px; margin-top:8px; }
+.item.active { border-color:var(--accent); }
+.item span { display:block; color:var(--muted); font-size:.72rem; margin-top:3px; }
+#list { max-height:280px; overflow:auto; -webkit-overflow-scrolling:touch; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.chip { font-family:ui-monospace,Menlo,monospace; font-size:.72rem; padding:5px 8px;
+  border-radius:999px; background:#21262d; border:1px solid var(--border); color:var(--muted); }
+.chip.on { border-color:var(--accent); color:var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Starve Pack</h1>
+  <p>Paste what you want. Pack keeps only stated lines. Unused lines do not exist. Packed must not exceed raw.</p>
+</header>
+<div id="alive">Ready.</div>
+<nav>
+  <button type="button" class="secondary on" data-view="pack">Pack</button>
+  <button type="button" class="secondary" data-view="shelf">Shelf</button>
+</nav>
+
+<section id="pack" class="view on">
+  <div class="card">
+    <h2>Raw</h2>
+    <textarea id="raw" placeholder="What you want. What you know is true. What you know is not true. Optional: FIND / IN / RETURN / STOP."></textarea>
+    <div class="row">
+      <button type="button" id="btnExtract">Pack</button>
+      <button type="button" class="secondary" id="btnSave">Save</button>
+    </div>
+    <p class="meta" id="stats"></p>
+    <div class="chips" id="stateChips"></div>
+  </div>
+  <div class="card">
+    <h2>Packed spec</h2>
+    <pre id="packedOut">Pack first.</pre>
+    <div class="row">
+      <button type="button" class="secondary" id="btnCopyPacked">Copy packed</button>
+      <button type="button" class="secondary" id="btnCopyPrompt">Copy prompt</button>
+    </div>
+    <p class="meta" id="impliedNote"></p>
+  </div>
+</section>
+
+<section id="shelf" class="view">
+  <div class="card">
+    <h2>Stored rows</h2>
+    <input id="q" placeholder="Filter" />
+    <div id="list"></div>
+    <div class="row">
+      <button type="button" class="secondary" id="exportOne">Copy JSON row</button>
+      <button type="button" class="danger" id="del">Delete</button>
+    </div>
+    <button type="button" class="secondary" id="exportAll">Copy JSONL all</button>
+  </div>
+  <div class="card">
+    <h2>Prompt</h2>
+    <pre id="built">Select a row.</pre>
+    <button type="button" id="copyBuilt">Copy prompt</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  const alive = document.getElementById("alive");
+  function ping(msg, err) {
+    alive.textContent = msg;
+    alive.className = err ? "err" : "on";
+  }
+
+  const SLOT_ORDER = [
+    ["want", "WANT"],
+    ["know", "KNOW"],
+    ["knowNot", "KNOW-NOT"],
+    ["find", "FIND"],
+    ["inn", "IN"],
+    ["have", "HAVE"],
+    ["ret", "RETURN"],
+    ["stop", "STOP"],
+    ["var", "VAR"]
+  ];
+
+  let current = null, selectedId = null, memRows = [], memId = 1, useMem = false;
+
+  document.querySelectorAll("nav button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("nav button").forEach(function (x) { x.classList.remove("on"); });
+      document.querySelectorAll(".view").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      document.getElementById(b.getAttribute("data-view")).classList.add("on");
+    });
+  });
+
+  function tokens(s) { return Math.ceil(String(s || "").length / 4); }
+
+  function grab(raw, labels) {
+    var lines = String(raw).split(/\r?\n/);
+    var hit = [];
+    var re = new RegExp("^\\s*(?:" + labels.join("|") + ")\\s*[:\\-–]\\s*(.+)$", "i");
+    lines.forEach(function (ln) {
+      var m = ln.match(re);
+      if (m && m[1].trim()) hit.push(m[1].trim());
+    });
+    return hit.join(" | ");
+  }
+
+  function firstWant(raw) {
+    var labeled = grab(raw, ["want", "i want", "what i want"]);
+    if (labeled) return labeled;
+    var t = String(raw).trim();
+    if (!t) return "";
+    var cut = t.split(/\n/)[0].trim();
+    return cut;
+  }
+
+  function namedRunners(raw) {
+    var s = raw.toLowerCase();
+    var found = [];
+    var catalog = [
+      ["hunt", /\bhunt\b/],
+      ["list", /\b(list|range|frames?|pages?)\b/],
+      ["pattern", /\b(pattern|png|poster|grid)\b/],
+      ["prompt", /\b(prompt|spec|pack)\b/]
+    ];
+    catalog.forEach(function (pair) {
+      if (pair[1].test(s)) found.push(pair[0]);
+    });
+    if (!found.length) found.push("hunt");
+    var uniq = [];
+    found.forEach(function (x) { if (uniq.indexOf(x) === -1) uniq.push(x); });
+    return uniq;
+  }
+
+  function extract(raw) {
+    var slots = {
+      want: firstWant(raw),
+      know: grab(raw, ["know", "know true", "what i know is true", "true"]),
+      knowNot: grab(raw, ["know-not", "know not", "not true", "what i know is not true", "false"]),
+      find: grab(raw, ["find", "hunt"]),
+      inn: grab(raw, ["in", "inside", "from"]),
+      have: grab(raw, ["have", "got", "already"]),
+      ret: grab(raw, ["return", "give", "output"]),
+      stop: grab(raw, ["stop", "cap", "done when"]),
+      var: grab(raw, ["var", "variable", "n"])
+    };
+    if (!slots.ret) slots.ret = "directed terms only";
+    if (!slots.stop) slots.stop = "packed ≤ raw";
+    var runners = namedRunners(raw);
+    var weights = {};
+    runners.forEach(function (r) { weights[r] = 1; });
+    return { slots: slots, runners: runners, weights: weights };
+  }
+
+  function pack(model) {
+    var lines = [];
+    var w = model.runners.map(function (r) { return "1·" + r; }).join(" + ");
+    lines.push("OUT = " + (w || "1·hunt"));
+    SLOT_ORDER.forEach(function (pair) {
+      var v = (model.slots[pair[0]] || "").trim();
+      if (v) lines.push(pair[1] + ": " + v);
+    });
+    return lines.join("\n");
+  }
+
+  function gateState(model) {
+    var a = !!(model.slots.know || model.slots.want);
+    var b = !!model.slots.knowNot;
+    if (a && b) return "this and that";
+    if (model.runners.length > 1) return "this or that";
+    if (a && !b) return "this";
+    if (!a && b) return "that";
+    return "this";
+  }
+
+  function implied(model) {
+    if (model.slots.know && model.slots.knowNot) {
+      return "Remainder available (not packed): what still stands after KNOW and KNOW-NOT.";
+    }
+    return "";
+  }
+
+  function promptFor(packed) {
+    return "Use only this packed spec. Do not add slots. Do not fill absence.\n\n" + packed;
+  }
+
+  function renderChips(model, over) {
+    var box = document.getElementById("stateChips");
+    box.innerHTML = "";
+    function chip(text, on) {
+      var s = document.createElement("span");
+      s.className = "chip" + (on ? " on" : "");
+      s.textContent = text;
+      box.appendChild(s);
+    }
+    chip(gateState(model), true);
+    model.runners.forEach(function (r) { chip("1·" + r, true); });
+    chip(over ? "CAP FAIL" : "CAP OK", !over);
+  }
+
+  function runExtract() {
+    var raw = document.getElementById("raw").value.trim();
+    if (!raw) {
+      document.getElementById("packedOut").textContent = "No raw input.";
+      document.getElementById("impliedNote").textContent = "";
+      current = null;
+      ping("Need raw text", true);
+      return;
+    }
+    var model = extract(raw);
+    var packed = pack(model);
+    var tIn = tokens(raw), tOut = tokens(packed);
+    var over = tOut > tIn;
+    document.getElementById("packedOut").textContent = packed;
+    document.getElementById("stats").innerHTML =
+      "raw ~" + tIn + " tok → packed ~" + tOut + " tok" +
+      (over ? ' <span class="bad">OVER CAP — cut raw labels or drop a pole</span>' :
+              ' <span class="good">under cap</span>');
+    document.getElementById("impliedNote").textContent = implied(model);
+    renderChips(model, over);
+    current = {
+      input: raw,
+      want: model.slots.want,
+      runners: model.runners,
+      weights: model.weights,
+      packed: packed,
+      tokens_in: tIn,
+      tokens_out: tOut,
+      over_cap: over,
+      gate: gateState(model),
+      created_at: new Date().toISOString()
+    };
+    ping(over ? "Packed but over cap" : "Packed. Absence left empty.", over);
+  }
+
+  async function copyText(t) {
+    t = String(t || "");
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(t);
+        ping("Copied.");
+        return;
+      }
+    } catch (e) {}
+    var ta = document.createElement("textarea");
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); ping("Copied."); }
+    catch (e2) { ping("Select the text and copy.", true); }
+    document.body.removeChild(ta);
+  }
+
+  function openDb() {
+    return new Promise(function (res, rej) {
+      if (!window.indexedDB) { useMem = true; return rej(new Error("no idb")); }
+      var r = indexedDB.open("starve-pack", 1);
+      r.onupgradeneeded = function () {
+        var db = r.result;
+        if (!db.objectStoreNames.contains("rows")) db.createObjectStore("rows", { keyPath: "id", autoIncrement: true });
+      };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { useMem = true; rej(r.error); };
+    });
+  }
+  async function addRow(row) {
+    if (useMem) { row.id = memId++; memRows.push(row); return row.id; }
+    try {
+      var db = await openDb();
+      return await new Promise(function (res, rej) {
+        var tx = db.transaction("rows", "readwrite");
+        var r = tx.objectStore("rows").add(row);
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error); };
+      });
+    } catch (e) {
+      useMem = true; row.id = memId++; memRows.push(row); return row.id;
+    }
+  }
+  async function allRows() {
+    if (useMem) return memRows.slice();
+    try {
+      var db = await openDb();
+      return await new Promise(function (res, rej) {
+        var r = db.transaction("rows", "readonly").objectStore("rows").getAll();
+        r.onsuccess = function () { res(r.result || []); };
+        r.onerror = function () { rej(r.error); };
+      });
+    } catch (e) { useMem = true; return memRows.slice(); }
+  }
+  async function delRow(id) {
+    if (useMem) { memRows = memRows.filter(function (r) { return r.id !== id; }); return; }
+    try {
+      var db = await openDb();
+      await new Promise(function (res, rej) {
+        var r = db.transaction("rows", "readwrite").objectStore("rows").delete(id);
+        r.onsuccess = function () { res(); };
+        r.onerror = function () { rej(r.error); };
+      });
+    } catch (e) { useMem = true; }
+  }
+
+  function slim(row) {
+    return {
+      id: row.id, want: row.want, runners: row.runners, weights: row.weights,
+      packed: row.packed, tokens_in: row.tokens_in, tokens_out: row.tokens_out,
+      over_cap: row.over_cap, gate: row.gate, created_at: row.created_at
+    };
+  }
+
+  async function renderList() {
+    var q = (document.getElementById("q").value || "").toLowerCase();
+    var rows = (await allRows()).slice().reverse();
+    var box = document.getElementById("list");
+    box.innerHTML = "";
+    var shown = rows.filter(function (r) {
+      return !q || (String(r.want || "") + " " + (r.packed || "")).toLowerCase().indexOf(q) !== -1;
+    });
+    if (!shown.length) { box.innerHTML = '<p class="meta">Shelf empty.</p>'; return; }
+    shown.forEach(function (r) {
+      var d = document.createElement("div");
+      d.className = "item" + (r.id === selectedId ? " active" : "");
+      d.innerHTML = "<b>#" + r.id + " · " + (r.gate || "") + "</b><span>" +
+        (r.runners || []).join("+") + " · " + r.tokens_out + " tok" +
+        (r.over_cap ? " · OVER" : "") + "</span>";
+      d.addEventListener("click", function () {
+        selectedId = r.id; window.__selected = r;
+        document.getElementById("built").textContent = promptFor(r.packed);
+        renderList();
+      });
+      box.appendChild(d);
+    });
+  }
+
+  document.getElementById("btnExtract").addEventListener("click", runExtract);
+  document.getElementById("btnCopyPacked").addEventListener("click", function () {
+    if (current) copyText(current.packed);
+  });
+  document.getElementById("btnCopyPrompt").addEventListener("click", function () {
+    if (current) copyText(promptFor(current.packed));
+  });
+  document.getElementById("btnSave").addEventListener("click", async function () {
+    if (!current) runExtract();
+    if (!current) return;
+    selectedId = await addRow(current);
+    window.__selected = Object.assign({ id: selectedId }, current);
+    document.getElementById("built").textContent = promptFor(current.packed);
+    await renderList();
+    document.querySelector('[data-view="shelf"]').click();
+    ping("Saved to shelf" + (useMem ? " (this session only)" : ""));
+  });
+  document.getElementById("q").addEventListener("input", renderList);
+  document.getElementById("exportOne").addEventListener("click", function () {
+    if (window.__selected) copyText(JSON.stringify(slim(window.__selected)));
+  });
+  document.getElementById("exportAll").addEventListener("click", async function () {
+    var rows = await allRows();
+    copyText(rows.map(function (r) { return JSON.stringify(slim(r)); }).join("\n"));
+  });
+  document.getElementById("del").addEventListener("click", async function () {
+    if (!selectedId) return;
+    await delRow(selectedId);
+    selectedId = null; window.__selected = null;
+    document.getElementById("built").textContent = "Select a row.";
+    await renderList();
+    ping("Deleted.");
+  });
+  document.getElementById("copyBuilt").addEventListener("click", function () {
+    var t = document.getElementById("built").textContent;
+    if (t && t !== "Select a row.") copyText(t);
+  });
+
+  ping("Pack only. No number check.");
+  renderList();
+})();
+</script>
+</body>
+</html>

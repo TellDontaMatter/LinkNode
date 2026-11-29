@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build styleguide",
+      "type": "shell",
+      "command": "node build-guide.js --want-file want.txt --out styleguide.md",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Apply styleguide",
+      "type": "shell",
+      "command": "node apply.js --file ${input:targetFile} --want-file want.txt --guide styleguide.md",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "targetFile",
+      "type": "promptString",
+      "description": "File to style",
+      "default": "want.txt"
+    }
+  ]
+}

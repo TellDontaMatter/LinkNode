@@ -1,0 +1,1 @@
+build a tool that takes a file and can apply a preloaded reference to serve as the styleguide for the file. it also builds its own templates. you put in your want. the prompt comes out for the blueprint and specification sheet needed to build the tool along with the spec.
