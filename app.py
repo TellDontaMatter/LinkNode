@@ -40,8 +40,10 @@ JSON Schema Structure:
         logging.error(f"Error communicating with local Ollama: {e}")
         return ""
 
-def generate_d3_html():
+def generate_d3_html(graph_data):
     """Generates an interactive D3.js force-directed graph viewer."""
+    # Data is embedded inline because fetching graph.json fails when the page is opened from file://
+    embedded = json.dumps(graph_data).replace("</", "<\\/")
     html_content = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,7 +61,8 @@ def generate_d3_html():
 <body>
     <svg></svg>
     <script>
-        d3.json("graph.json").then(data => {
+        const data = __GRAPH_DATA__;
+        {
             const width = window.innerWidth, height = window.innerHeight;
             const svg = d3.select("svg").attr("viewBox", [0, 0, width, height]);
 
@@ -90,12 +93,12 @@ def generate_d3_html():
                 node.attr("cx", d => d.x).attr("cy", d => d.y);
                 label.attr("x", d => d.x).attr("y", d => d.y);
             });
-        });
+        }
     </script>
 </body>
 </html>
 """
-    OUTPUT_HTML.write_text(html_content, encoding="utf-8")
+    OUTPUT_HTML.write_text(html_content.replace("__GRAPH_DATA__", embedded), encoding="utf-8")
 
 def build_graph():
     NOTES_DIR.mkdir(exist_ok=True)
@@ -124,6 +127,7 @@ def build_graph():
                     nodes.append({"id": concept, "group": 2})
                     edges.append({"source": title, "target": concept})
                 for link in response_data.get("links_to", []):
+                    nodes.append({"id": link, "group": 2})
                     edges.append({"source": title, "target": link})
             except json.JSONDecodeError:
                 logging.error(f"Failed to parse Qwen response: {response_text}")
@@ -145,7 +149,7 @@ def build_graph():
 
     graph_data = {"nodes": list(unique_nodes), "links": unique_edges}
     OUTPUT_JSON.write_text(json.dumps(graph_data, indent=2), encoding="utf-8")
-    generate_d3_html()
+    generate_d3_html(graph_data)
     logging.info(f"SUCCESS: graph.json and index.html written to {OUTPUT_DIR}")
 
 if __name__ == "__main__":
