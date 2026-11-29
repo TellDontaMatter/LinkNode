@@ -1,25 +1,1062 @@
 {
   "nodes": [
-    { "id": "Project Alpha", "group": 1 },
-    { "id": "Project Alpha Overview", "group": 2 },
-    { "id": "Python Integration", "group": 2 },
-    { "id": "Local AI Implementation", "group": 2 },
-    { "id": "Automation Workflows", "group": 2 },
-    { "id": "Integration and Collaboration", "group": 2 },
-    { "id": "Python", "group": 3 },
-    { "id": "Local AI", "group": 3 }
+    {
+      "id": "01 LinkNode Build",
+      "group": 2
+    },
+    {
+      "id": "02 Git Repo Build",
+      "group": 2
+    },
+    {
+      "id": "03 Git Hosting",
+      "group": 2
+    },
+    {
+      "id": "04 Guru Master Integration",
+      "group": 2
+    },
+    {
+      "id": "27NOV2026",
+      "group": 1
+    },
+    {
+      "id": "28NOV2026",
+      "group": 1
+    },
+    {
+      "id": "Art status",
+      "group": 3
+    },
+    {
+      "id": "Audio Production Format",
+      "group": 3
+    },
+    {
+      "id": "Automation Workflows",
+      "group": 3
+    },
+    {
+      "id": "Calendar status (EP01: Toys \"R\" Us)",
+      "group": 3
+    },
+    {
+      "id": "Canva",
+      "group": 3
+    },
+    {
+      "id": "Captions on top",
+      "group": 3
+    },
+    {
+      "id": "Claude Takeover Capsule",
+      "group": 3
+    },
+    {
+      "id": "Confidence framework",
+      "group": 3
+    },
+    {
+      "id": "Core Concepts",
+      "group": 3
+    },
+    {
+      "id": "Deploy on Vercel",
+      "group": 3
+    },
+    {
+      "id": "E2E",
+      "group": 3
+    },
+    {
+      "id": "ElevenLabs",
+      "group": 3
+    },
+    {
+      "id": "Engine Rule Book",
+      "group": 3
+    },
+    {
+      "id": "Face Behind The Voice",
+      "group": 3
+    },
+    {
+      "id": "Folder Map",
+      "group": 3
+    },
+    {
+      "id": "Gemini",
+      "group": 3
+    },
+    {
+      "id": "Getting Started",
+      "group": 3
+    },
+    {
+      "id": "Git",
+      "group": 3
+    },
+    {
+      "id": "GitHub Pages",
+      "group": 3
+    },
+    {
+      "id": "Host Appearance \u2014 For On Camera / Thumbnail Use Only",
+      "group": 3
+    },
+    {
+      "id": "How to use this folder",
+      "group": 3
+    },
+    {
+      "id": "Knowledge Graph",
+      "group": 3
+    },
+    {
+      "id": "Lanes and build rules",
+      "group": 3
+    },
+    {
+      "id": "Learn More",
+      "group": 3
+    },
+    {
+      "id": "LinkNode",
+      "group": 2
+    },
+    {
+      "id": "LinkedIn",
+      "group": 3
+    },
+    {
+      "id": "Local AI",
+      "group": 3
+    },
+    {
+      "id": "Locked decisions",
+      "group": 3
+    },
+    {
+      "id": "Masterclass",
+      "group": 4
+    },
+    {
+      "id": "Memes",
+      "group": 4
+    },
+    {
+      "id": "Metricool",
+      "group": 3
+    },
+    {
+      "id": "Muse",
+      "group": 2
+    },
+    {
+      "id": "Muse Scheduling",
+      "group": 2
+    },
+    {
+      "id": "Ollama",
+      "group": 3
+    },
+    {
+      "id": "Operating Rules",
+      "group": 3
+    },
+    {
+      "id": "Output ladder",
+      "group": 3
+    },
+    {
+      "id": "Phase 2: Short Form Social Clips (Reels / Shorts)",
+      "group": 3
+    },
+    {
+      "id": "Production Package",
+      "group": 3
+    },
+    {
+      "id": "Project Alpha",
+      "group": 2
+    },
+    {
+      "id": "Project Context",
+      "group": 3
+    },
+    {
+      "id": "Project Context (for captions)",
+      "group": 3
+    },
+    {
+      "id": "Prompt A \u2014 Takeover (paste first)",
+      "group": 3
+    },
+    {
+      "id": "Prompt D \u2014 Type cards (no AI image needed)",
+      "group": 3
+    },
+    {
+      "id": "Purpose and scope",
+      "group": 3
+    },
+    {
+      "id": "Push Check",
+      "group": 3
+    },
+    {
+      "id": "Push by PhilC",
+      "group": 2
+    },
+    {
+      "id": "Python",
+      "group": 3
+    },
+    {
+      "id": "Role & Objective",
+      "group": 3
+    },
+    {
+      "id": "SSE Agency",
+      "group": 1
+    },
+    {
+      "id": "Scheduling Instructions for Muse",
+      "group": 3
+    },
+    {
+      "id": "Shorts",
+      "group": 4
+    },
+    {
+      "id": "Starter Prompts",
+      "group": 2
+    },
+    {
+      "id": "Stingers",
+      "group": 4
+    },
+    {
+      "id": "Story rules",
+      "group": 3
+    },
+    {
+      "id": "The Host \u2014 Role Lock",
+      "group": 3
+    },
+    {
+      "id": "TikTok",
+      "group": 3
+    },
+    {
+      "id": "TikTok EP01 Calendar",
+      "group": 2
+    },
+    {
+      "id": "Voice Profile \u2014 Locked",
+      "group": 3
+    },
+    {
+      "id": "WHAT9",
+      "group": 3
+    },
+    {
+      "id": "What to return after scheduling",
+      "group": 3
+    },
+    {
+      "id": "What went sideways (so the next chat doesn't repeat it)",
+      "group": 3
+    },
+    {
+      "id": "Where things live",
+      "group": 3
+    },
+    {
+      "id": "Who and what",
+      "group": 3
+    },
+    {
+      "id": "YouTube",
+      "group": 3
+    }
   ],
   "links": [
-    { "source": "Project Alpha", "target": "Project Alpha Overview" },
-    { "source": "Project Alpha", "target": "Python Integration" },
-    { "source": "Project Alpha", "target": "Local AI Implementation" },
-    { "source": "Project Alpha", "target": "Automation Workflows" },
-    { "source": "Project Alpha", "target": "Integration and Collaboration" },
-    { "source": "Python Integration", "target": "Python" },
-    { "source": "Local AI Implementation", "target": "Local AI" },
-    { "source": "Automation Workflows", "target": "Python" },
-    { "source": "Automation Workflows", "target": "Local AI" },
-    { "source": "Integration and Collaboration", "target": "Python" },
-    { "source": "Integration and Collaboration", "target": "Local AI" }
+    {
+      "source": "01 LinkNode Build",
+      "target": "27NOV2026"
+    },
+    {
+      "source": "01 LinkNode Build",
+      "target": "ElevenLabs"
+    },
+    {
+      "source": "01 LinkNode Build",
+      "target": "Face Behind The Voice"
+    },
+    {
+      "source": "01 LinkNode Build",
+      "target": "Git"
+    },
+    {
+      "source": "01 LinkNode Build",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "01 LinkNode Build",
+      "target": "Local AI"
+    },
+    {
+      "source": "01 LinkNode Build",
+      "target": "Masterclass"
+    },
+    {
+      "source": "01 LinkNode Build",
+      "target": "Python"
+    },
+    {
+      "source": "02 Git Repo Build",
+      "target": "27NOV2026"
+    },
+    {
+      "source": "02 Git Repo Build",
+      "target": "ElevenLabs"
+    },
+    {
+      "source": "02 Git Repo Build",
+      "target": "Face Behind The Voice"
+    },
+    {
+      "source": "02 Git Repo Build",
+      "target": "Git"
+    },
+    {
+      "source": "02 Git Repo Build",
+      "target": "Masterclass"
+    },
+    {
+      "source": "02 Git Repo Build",
+      "target": "Python"
+    },
+    {
+      "source": "03 Git Hosting",
+      "target": "27NOV2026"
+    },
+    {
+      "source": "03 Git Hosting",
+      "target": "ElevenLabs"
+    },
+    {
+      "source": "03 Git Hosting",
+      "target": "Face Behind The Voice"
+    },
+    {
+      "source": "03 Git Hosting",
+      "target": "Git"
+    },
+    {
+      "source": "03 Git Hosting",
+      "target": "GitHub Pages"
+    },
+    {
+      "source": "03 Git Hosting",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "03 Git Hosting",
+      "target": "Masterclass"
+    },
+    {
+      "source": "03 Git Hosting",
+      "target": "Python"
+    },
+    {
+      "source": "04 Guru Master Integration",
+      "target": "27NOV2026"
+    },
+    {
+      "source": "04 Guru Master Integration",
+      "target": "ElevenLabs"
+    },
+    {
+      "source": "04 Guru Master Integration",
+      "target": "Face Behind The Voice"
+    },
+    {
+      "source": "04 Guru Master Integration",
+      "target": "Git"
+    },
+    {
+      "source": "04 Guru Master Integration",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "04 Guru Master Integration",
+      "target": "Local AI"
+    },
+    {
+      "source": "04 Guru Master Integration",
+      "target": "Masterclass"
+    },
+    {
+      "source": "04 Guru Master Integration",
+      "target": "Memes"
+    },
+    {
+      "source": "04 Guru Master Integration",
+      "target": "Metricool"
+    },
+    {
+      "source": "04 Guru Master Integration",
+      "target": "Python"
+    },
+    {
+      "source": "27NOV2026",
+      "target": "Face Behind The Voice"
+    },
+    {
+      "source": "27NOV2026",
+      "target": "Muse"
+    },
+    {
+      "source": "27NOV2026",
+      "target": "Muse Scheduling"
+    },
+    {
+      "source": "27NOV2026",
+      "target": "Ollama"
+    },
+    {
+      "source": "28NOV2026",
+      "target": "Claude Takeover Capsule"
+    },
+    {
+      "source": "28NOV2026",
+      "target": "E2E"
+    },
+    {
+      "source": "28NOV2026",
+      "target": "Engine Rule Book"
+    },
+    {
+      "source": "28NOV2026",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "28NOV2026",
+      "target": "TikTok EP01 Calendar"
+    },
+    {
+      "source": "Art status",
+      "target": "Claude Takeover Capsule"
+    },
+    {
+      "source": "Audio Production Format",
+      "target": "Face Behind The Voice"
+    },
+    {
+      "source": "Automation Workflows",
+      "target": "Project Alpha"
+    },
+    {
+      "source": "Calendar status (EP01: Toys \"R\" Us)",
+      "target": "Claude Takeover Capsule"
+    },
+    {
+      "source": "Canva",
+      "target": "Claude Takeover Capsule"
+    },
+    {
+      "source": "Canva",
+      "target": "E2E"
+    },
+    {
+      "source": "Canva",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Captions on top",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "E2E"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "ElevenLabs"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Engine Rule Book"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Git"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "LinkedIn"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Locked decisions"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Memes"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Metricool"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Push Check"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Python"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Shorts"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "TikTok"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "TikTok EP01 Calendar"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Where things live"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Who and what"
+    },
+    {
+      "source": "Confidence framework",
+      "target": "Engine Rule Book"
+    },
+    {
+      "source": "Core Concepts",
+      "target": "Project Alpha"
+    },
+    {
+      "source": "Deploy on Vercel",
+      "target": "LinkNode"
+    },
+    {
+      "source": "E2E",
+      "target": "Engine Rule Book"
+    },
+    {
+      "source": "E2E",
+      "target": "Git"
+    },
+    {
+      "source": "E2E",
+      "target": "LinkedIn"
+    },
+    {
+      "source": "E2E",
+      "target": "Memes"
+    },
+    {
+      "source": "E2E",
+      "target": "Metricool"
+    },
+    {
+      "source": "E2E",
+      "target": "Push Check"
+    },
+    {
+      "source": "E2E",
+      "target": "Push by PhilC"
+    },
+    {
+      "source": "E2E",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "E2E",
+      "target": "TikTok"
+    },
+    {
+      "source": "E2E",
+      "target": "WHAT9"
+    },
+    {
+      "source": "E2E",
+      "target": "What went sideways (so the next chat doesn't repeat it)"
+    },
+    {
+      "source": "ElevenLabs",
+      "target": "Engine Rule Book"
+    },
+    {
+      "source": "ElevenLabs",
+      "target": "Face Behind The Voice"
+    },
+    {
+      "source": "ElevenLabs",
+      "target": "Muse"
+    },
+    {
+      "source": "ElevenLabs",
+      "target": "Ollama"
+    },
+    {
+      "source": "ElevenLabs",
+      "target": "TikTok"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Git"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Lanes and build rules"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "LinkedIn"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Memes"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Metricool"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Output ladder"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Purpose and scope"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Push Check"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Push by PhilC"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Python"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Shorts"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Stingers"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "Story rules"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "TikTok"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "TikTok EP01 Calendar"
+    },
+    {
+      "source": "Engine Rule Book",
+      "target": "WHAT9"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Git"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "GitHub Pages"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Host Appearance \u2014 For On Camera / Thumbnail Use Only"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "LinkNode"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Local AI"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Masterclass"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Memes"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Muse"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Ollama"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Project Context"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Push by PhilC"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Python"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Shorts"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Stingers"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "The Host \u2014 Role Lock"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "TikTok"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Voice Profile \u2014 Locked"
+    },
+    {
+      "source": "Folder Map",
+      "target": "Muse"
+    },
+    {
+      "source": "Gemini",
+      "target": "YouTube"
+    },
+    {
+      "source": "Getting Started",
+      "target": "LinkNode"
+    },
+    {
+      "source": "Git",
+      "target": "GitHub Pages"
+    },
+    {
+      "source": "Git",
+      "target": "LinkNode"
+    },
+    {
+      "source": "Git",
+      "target": "Masterclass"
+    },
+    {
+      "source": "Git",
+      "target": "Muse"
+    },
+    {
+      "source": "Git",
+      "target": "Ollama"
+    },
+    {
+      "source": "Git",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Git",
+      "target": "TikTok EP01 Calendar"
+    },
+    {
+      "source": "GitHub Pages",
+      "target": "LinkNode"
+    },
+    {
+      "source": "GitHub Pages",
+      "target": "Muse"
+    },
+    {
+      "source": "GitHub Pages",
+      "target": "Ollama"
+    },
+    {
+      "source": "GitHub Pages",
+      "target": "Project Alpha"
+    },
+    {
+      "source": "How to use this folder",
+      "target": "Muse"
+    },
+    {
+      "source": "Knowledge Graph",
+      "target": "LinkNode"
+    },
+    {
+      "source": "Knowledge Graph",
+      "target": "Muse"
+    },
+    {
+      "source": "Knowledge Graph",
+      "target": "Ollama"
+    },
+    {
+      "source": "Knowledge Graph",
+      "target": "Python"
+    },
+    {
+      "source": "Learn More",
+      "target": "LinkNode"
+    },
+    {
+      "source": "LinkNode",
+      "target": "Local AI"
+    },
+    {
+      "source": "LinkNode",
+      "target": "Masterclass"
+    },
+    {
+      "source": "LinkNode",
+      "target": "Ollama"
+    },
+    {
+      "source": "LinkNode",
+      "target": "Python"
+    },
+    {
+      "source": "LinkNode",
+      "target": "SSE Agency"
+    },
+    {
+      "source": "LinkedIn",
+      "target": "Push by PhilC"
+    },
+    {
+      "source": "LinkedIn",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Local AI",
+      "target": "Masterclass"
+    },
+    {
+      "source": "Local AI",
+      "target": "Muse"
+    },
+    {
+      "source": "Local AI",
+      "target": "Ollama"
+    },
+    {
+      "source": "Local AI",
+      "target": "Project Alpha"
+    },
+    {
+      "source": "Local AI",
+      "target": "Python"
+    },
+    {
+      "source": "Local AI",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Masterclass",
+      "target": "Muse"
+    },
+    {
+      "source": "Masterclass",
+      "target": "Ollama"
+    },
+    {
+      "source": "Memes",
+      "target": "Muse"
+    },
+    {
+      "source": "Memes",
+      "target": "Ollama"
+    },
+    {
+      "source": "Memes",
+      "target": "Push by PhilC"
+    },
+    {
+      "source": "Memes",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Memes",
+      "target": "TikTok EP01 Calendar"
+    },
+    {
+      "source": "Metricool",
+      "target": "Muse"
+    },
+    {
+      "source": "Metricool",
+      "target": "Muse Scheduling"
+    },
+    {
+      "source": "Metricool",
+      "target": "Push by PhilC"
+    },
+    {
+      "source": "Metricool",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Metricool",
+      "target": "TikTok"
+    },
+    {
+      "source": "Muse",
+      "target": "Project Context (for captions)"
+    },
+    {
+      "source": "Muse",
+      "target": "Python"
+    },
+    {
+      "source": "Muse",
+      "target": "Scheduling Instructions for Muse"
+    },
+    {
+      "source": "Muse",
+      "target": "Shorts"
+    },
+    {
+      "source": "Muse",
+      "target": "Stingers"
+    },
+    {
+      "source": "Muse",
+      "target": "What to return after scheduling"
+    },
+    {
+      "source": "Muse Scheduling",
+      "target": "Python"
+    },
+    {
+      "source": "Ollama",
+      "target": "Operating Rules"
+    },
+    {
+      "source": "Ollama",
+      "target": "Phase 2: Short Form Social Clips (Reels / Shorts)"
+    },
+    {
+      "source": "Ollama",
+      "target": "Production Package"
+    },
+    {
+      "source": "Ollama",
+      "target": "Project Context"
+    },
+    {
+      "source": "Ollama",
+      "target": "Python"
+    },
+    {
+      "source": "Ollama",
+      "target": "Role & Objective"
+    },
+    {
+      "source": "Ollama",
+      "target": "Shorts"
+    },
+    {
+      "source": "Ollama",
+      "target": "Stingers"
+    },
+    {
+      "source": "Ollama",
+      "target": "TikTok"
+    },
+    {
+      "source": "Project Alpha",
+      "target": "Push by PhilC"
+    },
+    {
+      "source": "Project Alpha",
+      "target": "Python"
+    },
+    {
+      "source": "Prompt A \u2014 Takeover (paste first)",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Prompt D \u2014 Type cards (no AI image needed)",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Push Check",
+      "target": "Push by PhilC"
+    },
+    {
+      "source": "Push Check",
+      "target": "TikTok EP01 Calendar"
+    },
+    {
+      "source": "Push by PhilC",
+      "target": "Stingers"
+    },
+    {
+      "source": "Push by PhilC",
+      "target": "TikTok"
+    },
+    {
+      "source": "Shorts",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Shorts",
+      "target": "TikTok"
+    },
+    {
+      "source": "Shorts",
+      "target": "YouTube"
+    },
+    {
+      "source": "Starter Prompts",
+      "target": "TikTok"
+    },
+    {
+      "source": "TikTok",
+      "target": "TikTok EP01 Calendar"
+    }
   ]
 }
