@@ -99,6 +99,52 @@ def sanitize_graph(raw_nodes: list[dict], raw_links: list[dict]) -> dict:
     return {"nodes": list(nodes_by_id.values()), "links": clean_links}
 
 
+BACKBONE = [
+    ("Push by PhilC", "Engine Rule Book"),
+    ("Push by PhilC", "E2E"),
+    ("Push by PhilC", "TikTok"),
+    ("Push by PhilC", "LinkedIn"),
+    ("Push by PhilC", "Metricool"),
+    ("Push by PhilC", "Face Behind The Voice"),
+    ("Engine Rule Book", "E2E"),
+    ("Engine Rule Book", "WHAT9"),
+    ("E2E", "WHAT9"),
+    ("TikTok", "ElevenLabs"),
+    ("TikTok", "Metricool"),
+    ("YouTube", "Gemini"),
+    ("Memes", "Push by PhilC"),
+    ("Shorts", "TikTok"),
+    ("Shorts", "YouTube"),
+    ("LinkNode", "Knowledge Graph"),
+    ("LinkNode", "Python"),
+    ("LinkNode", "Ollama"),
+    ("LinkNode", "GitHub Pages"),
+    ("Knowledge Graph", "Python"),
+    ("Knowledge Graph", "Ollama"),
+    ("Git", "GitHub Pages"),
+    ("Ollama", "Python"),
+    ("Face Behind The Voice", "ElevenLabs"),
+    ("Face Behind The Voice", "TikTok"),
+]
+
+KEYWORD_AFFINITY = {
+    "Ollama":        ["ollama", "qwen", "local ai", "llm"],
+    "Python":        ["python", "pathlib", "app.py", "script"],
+    "Git":           ["git commit", "git push", "branch", ".gitignore"],
+    "GitHub Pages":  ["github pages", "github.io", "deploy"],
+    "Knowledge Graph": ["knowledge graph", "graph.json", "force graph", "d3", "linknode"],
+    "TikTok":        ["tiktok", "vertical", "9:16"],
+    "LinkedIn":      ["linkedin"],
+    "ElevenLabs":    ["elevenlabs", "voiceover", "narration"],
+    "Metricool":     ["metricool", "scheduler"],
+    "Canva":         ["canva"],
+    "Memes":         ["meme", "top text", "bottom text"],
+    "Shorts":        ["short", "10s", "30s", "reel"],
+    "E2E":           ["e2e", "end to end", "what9", "extract table"],
+    "Face Behind The Voice": ["face behind", "host", "narrator"],
+}
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build and sanitize LinkNode graph.json")
     parser.add_argument("--vault", type=Path, default=Path("notes"), help="Root directory of Markdown notes")
@@ -112,6 +158,19 @@ def main():
         extra = json.loads(args.merge.read_text(encoding="utf-8"))
         nodes.extend(extra.get("nodes", []))
         links.extend(extra.get("links", []))
+
+    # Backbone edges
+    for a, b in BACKBONE:
+        nodes.extend([{"id": a, "group": 2}, {"id": b, "group": 2}])
+        links.append({"source": a, "target": b})
+
+    # Keyword affinity
+    for md_path in iter_vault_markdown(args.vault):
+        text = md_path.read_text(encoding="utf-8", errors="ignore").lower()
+        note_id = normalize_id(md_path.stem)
+        for topic, keywords in KEYWORD_AFFINITY.items():
+            if any(kw in text for kw in keywords):
+                links.append({"source": note_id, "target": topic})
 
     graph = sanitize_graph(nodes, links)
     args.out.parent.mkdir(parents=True, exist_ok=True)
