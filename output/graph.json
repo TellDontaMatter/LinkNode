@@ -201,6 +201,74 @@
       "group": 2
     },
     {
+      "id": "What holds up",
+      "group": 2
+    },
+    {
+      "id": "What was wrong",
+      "group": 2
+    },
+    {
+      "id": "The lesson",
+      "group": 2
+    },
+    {
+      "id": "What I'm adopting",
+      "group": 2
+    },
+    {
+      "id": "Links",
+      "group": 2
+    },
+    {
+      "id": "Hook",
+      "group": 2
+    },
+    {
+      "id": "Closer",
+      "group": 2
+    },
+    {
+      "id": "Assets",
+      "group": 2
+    },
+    {
+      "id": "Claim tiers",
+      "group": 2
+    },
+    {
+      "id": "Open",
+      "group": 2
+    },
+    {
+      "id": "Evidence First Content Database",
+      "group": 1
+    },
+    {
+      "id": "Content Database tab",
+      "group": 2
+    },
+    {
+      "id": "Output Ladder tab",
+      "group": 2
+    },
+    {
+      "id": "Rows",
+      "group": 2
+    },
+    {
+      "id": "PushDeck",
+      "group": 1
+    },
+    {
+      "id": "How it works",
+      "group": 2
+    },
+    {
+      "id": "Related",
+      "group": 2
+    },
+    {
       "id": "create a link",
       "group": 1
     },
@@ -525,6 +593,10 @@
       "group": 2
     },
     {
+      "id": "Evidence First",
+      "group": 2
+    },
+    {
       "id": "LinkName",
       "group": 2
     },
@@ -649,6 +721,42 @@
     {
       "source": "Engine Rule Book",
       "target": "Sources"
+    },
+    {
+      "source": "Evidence First Content Database",
+      "target": "Evidence First"
+    },
+    {
+      "source": "Evidence First Content Database",
+      "target": "Push by PhilC"
+    },
+    {
+      "source": "Evidence First Content Database",
+      "target": "Engine Rule Book"
+    },
+    {
+      "source": "Evidence First Content Database",
+      "target": "Content Database tab"
+    },
+    {
+      "source": "Evidence First Content Database",
+      "target": "Output Ladder tab"
+    },
+    {
+      "source": "Evidence First Content Database",
+      "target": "Rows"
+    },
+    {
+      "source": "PushDeck",
+      "target": "Engine Rule Book"
+    },
+    {
+      "source": "PushDeck",
+      "target": "How it works"
+    },
+    {
+      "source": "PushDeck",
+      "target": "Related"
     },
     {
       "source": "Welcome",
@@ -881,6 +989,10 @@
     {
       "source": "Engine Rule Book",
       "target": "Shorts"
+    },
+    {
+      "source": "PushDeck",
+      "target": "TikTok"
     },
     {
       "source": "styleguide",
