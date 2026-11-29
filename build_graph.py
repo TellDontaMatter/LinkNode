@@ -3,7 +3,9 @@ import json
 import re
 from pathlib import Path
 
-IGNORE_DIRS = {"node_modules", ".git", ".next", "dist", "build", "__pycache__", ".obsidian"}
+IGNORE_DIRS = {"node_modules", ".git", ".next", "dist", "build", "out", "__pycache__", ".obsidian", ".vscode", "vendor", "site-packages", "venv", ".venv"}
+IGNORE_DIR_SUFFIXES = (".zip",)
+MAX_NODES = 600  # tripwire: a normal rebuild is ~150 nodes
 IGNORE_FILES = {"LICENSE", "LICENSE.md", "CHANGELOG.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md"}
 
 ALIASES = {
@@ -27,15 +29,21 @@ WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)(?:[|#][^\]]+)?\]\]")
 HEADING_RE = re.compile(r"^#{2,3}\s+(.+)$", re.MULTILINE)
 
 
+_CANON: dict[str, str] = {}
+
+
 def normalize_id(raw: str) -> str:
     display = re.sub(r"\s+", " ", raw.strip())
     lookup_key = re.sub(r"[\s_\-–—]+", " ", display.lower()).strip()
-    return ALIASES.get(lookup_key, display)
+    if lookup_key in ALIASES:
+        return ALIASES[lookup_key]
+    # README / readme / Readme become one node: first spelling seen wins
+    return _CANON.setdefault(lookup_key, display)
 
 
 def iter_vault_markdown(root: Path):
     for p in root.rglob("*.md"):
-        if any(part in IGNORE_DIRS for part in p.parts):
+        if any(part.lower() in IGNORE_DIRS for part in p.parts):
             continue
         if p.name in IGNORE_FILES:
             continue
@@ -173,19 +181,15 @@ def main():
                 links.append({"source": note_id, "target": topic})
 
     graph = sanitize_graph(nodes, links)
+    if len(graph["nodes"]) > MAX_NODES:
+        top = sorted(graph["nodes"], key=lambda n: n["group"])[:10]
+        raise SystemExit(
+            f"TRIPWIRE: {len(graph['nodes'])} nodes (limit {MAX_NODES}). Something that isn't your notes "
+            f"got into the notes folder. Graph NOT updated. Check for project/code folders in notes. "
+            f"First nodes: {[n['id'] for n in top]}"
+        )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(graph, indent=2), encoding="utf-8")
-
-    # Embed data inline in index.html so it works on file:// without any fetch
-    html_path = Path(__file__).parent / "index.html"
-    if html_path.exists():
-        html = html_path.read_text(encoding="utf-8")
-        data = json.dumps(graph, separators=(",", ":"))
-        inline = f'<script id="__gd">window.__G={data}</script>'
-        html = re.sub(r'<script id="__gd">.*?</script>', lambda m: inline, html, flags=re.DOTALL)
-        html_path.write_text(html, encoding="utf-8")
-        print(f"Embedded graph data inline in {html_path}")
-
     print(f"Wrote {len(graph['nodes'])} nodes and {len(graph['links'])} links to {args.out}")
 
 

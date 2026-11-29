@@ -1,1 +1,8 @@
 *.crdownload
+node_modules/
+.obsidian/
+__pycache__/
+output/graph.full.json
+youtube/client_secret.json
+youtube/token.json
+youtube/approved/
