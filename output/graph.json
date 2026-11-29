@@ -309,6 +309,18 @@
       "group": 2
     },
     {
+      "id": "Dropped n8n",
+      "group": 1
+    },
+    {
+      "id": "Local-First Architecture",
+      "group": 1
+    },
+    {
+      "id": "Private Repos Only",
+      "group": 1
+    },
+    {
       "id": "_template",
       "group": 1
     },
@@ -815,6 +827,38 @@
       "target": "Related"
     },
     {
+      "source": "Dropped n8n",
+      "target": "decision"
+    },
+    {
+      "source": "Dropped n8n",
+      "target": "LinkNode"
+    },
+    {
+      "source": "Local-First Architecture",
+      "target": "decision"
+    },
+    {
+      "source": "Local-First Architecture",
+      "target": "LinkNode"
+    },
+    {
+      "source": "Local-First Architecture",
+      "target": "Git"
+    },
+    {
+      "source": "Private Repos Only",
+      "target": "decision"
+    },
+    {
+      "source": "Private Repos Only",
+      "target": "LinkNode"
+    },
+    {
+      "source": "Private Repos Only",
+      "target": "Git"
+    },
+    {
       "source": "_template",
       "target": "decision"
     },
@@ -1061,6 +1105,22 @@
     {
       "source": "PushDeck",
       "target": "TikTok"
+    },
+    {
+      "source": "Dropped n8n",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "Local-First Architecture",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "Local-First Architecture",
+      "target": "Face Behind The Voice"
+    },
+    {
+      "source": "Private Repos Only",
+      "target": "Knowledge Graph"
     },
     {
       "source": "styleguide",
