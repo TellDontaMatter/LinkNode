@@ -1,78 +1,25 @@
 {
   "nodes": [
-    {
-      "id": "processed_ProjectAlfa",
-      "group": 1
-    },
-    {
-      "id": "Project Alpha Overview",
-      "group": 2
-    },
-    {
-      "id": "Python Integration",
-      "group": 2
-    },
-    {
-      "id": "Local AI Implementation",
-      "group": 2
-    },
-    {
-      "id": "Automation Workflows",
-      "group": 2
-    },
-    {
-      "id": "Integration and Collaboration",
-      "group": 2
-    },
-    {
-      "id": "ProjectAlfa",
-      "group": 1
-    },
-    {
-      "id": "Project Alpha",
-      "group": 2
-    },
-    {
-      "id": "Python",
-      "group": 2
-    },
-    {
-      "id": "Local AI",
-      "group": 2
-    }
+    { "id": "Project Alpha", "group": 1 },
+    { "id": "Project Alpha Overview", "group": 2 },
+    { "id": "Python Integration", "group": 2 },
+    { "id": "Local AI Implementation", "group": 2 },
+    { "id": "Automation Workflows", "group": 2 },
+    { "id": "Integration and Collaboration", "group": 2 },
+    { "id": "Python", "group": 3 },
+    { "id": "Local AI", "group": 3 }
   ],
   "links": [
-    {
-      "source": "processed_ProjectAlfa",
-      "target": "Project Alpha Overview"
-    },
-    {
-      "source": "processed_ProjectAlfa",
-      "target": "Python Integration"
-    },
-    {
-      "source": "processed_ProjectAlfa",
-      "target": "Local AI Implementation"
-    },
-    {
-      "source": "processed_ProjectAlfa",
-      "target": "Automation Workflows"
-    },
-    {
-      "source": "processed_ProjectAlfa",
-      "target": "Integration and Collaboration"
-    },
-    {
-      "source": "ProjectAlfa",
-      "target": "Project Alpha"
-    },
-    {
-      "source": "ProjectAlfa",
-      "target": "Python"
-    },
-    {
-      "source": "ProjectAlfa",
-      "target": "Local AI"
-    }
+    { "source": "Project Alpha", "target": "Project Alpha Overview" },
+    { "source": "Project Alpha", "target": "Python Integration" },
+    { "source": "Project Alpha", "target": "Local AI Implementation" },
+    { "source": "Project Alpha", "target": "Automation Workflows" },
+    { "source": "Project Alpha", "target": "Integration and Collaboration" },
+    { "source": "Python Integration", "target": "Python" },
+    { "source": "Local AI Implementation", "target": "Local AI" },
+    { "source": "Automation Workflows", "target": "Python" },
+    { "source": "Automation Workflows", "target": "Local AI" },
+    { "source": "Integration and Collaboration", "target": "Python" },
+    { "source": "Integration and Collaboration", "target": "Local AI" }
   ]
 }
