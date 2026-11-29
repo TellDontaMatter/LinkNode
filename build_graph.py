@@ -175,8 +175,17 @@ def main():
     graph = sanitize_graph(nodes, links)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(graph, indent=2), encoding="utf-8")
-    js_out = args.out.with_suffix(".js")
-    js_out.write_text(f"window.__G={json.dumps(graph, separators=(',', ':'))};", encoding="utf-8")
+
+    # Embed data inline in index.html so it works on file:// without any fetch
+    html_path = Path(__file__).parent / "index.html"
+    if html_path.exists():
+        html = html_path.read_text(encoding="utf-8")
+        data = json.dumps(graph, separators=(",", ":"))
+        inline = f'<script id="__gd">window.__G={data}</script>'
+        html = re.sub(r'<script id="__gd">.*?</script>', lambda m: inline, html, flags=re.DOTALL)
+        html_path.write_text(html, encoding="utf-8")
+        print(f"Embedded graph data inline in {html_path}")
+
     print(f"Wrote {len(graph['nodes'])} nodes and {len(graph['links'])} links to {args.out}")
 
 
