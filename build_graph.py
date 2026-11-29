@@ -175,6 +175,8 @@ def main():
     graph = sanitize_graph(nodes, links)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(graph, indent=2), encoding="utf-8")
+    js_out = args.out.with_suffix(".js")
+    js_out.write_text(f"window.__G={json.dumps(graph, separators=(',', ':'))};", encoding="utf-8")
     print(f"Wrote {len(graph['nodes'])} nodes and {len(graph['links'])} links to {args.out}")
 
 

@@ -73,6 +73,7 @@ body.clean .stage{height:100vh;aspect-ratio:auto;border:0;border-radius:0}
       <p class="note">A live <strong>LinkNode</strong> map: every dot is a note or an idea inside one, every line is a connection between them. Colours group notes that cluster together; the biggest dots are the most connected.</p></div>
   </div>
 </div>
+<script src="output/graph.js"></script>
 <script>
 {
 /* shade a hex colour by pct (-100..100) */
@@ -83,7 +84,8 @@ const raw=q.get("graph")||"output/graph.json";
 const src=/^[\w\-\/.]+\.json$/.test(raw)&&!raw.includes("..")?raw:"output/graph.json";
 if(q.has("clean"))document.body.classList.add("clean");
 const msg=document.getElementById("msg");
-fetch(src).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(g=>{const d=prep(g);if(!d.nodes.length){msg.textContent="No connected notes yet. Add notes and rebuild the map.";return}msg.remove();start(d)}).catch(()=>{msg.textContent="The map couldn't load ("+src+")."});
+function loadGraph(cb){if(window.__G){cb(window.__G);return}fetch(src).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(cb).catch(()=>{msg.textContent="The map couldn't load ("+src+"). Re-run build_graph.py."})}
+loadGraph(g=>{const d=prep(g);if(!d.nodes.length){msg.textContent="No connected notes yet. Add notes and rebuild the map.";return}msg.remove();start(d)});
 
 function prep(g){
   const pretty=s=>String(s).replace(/_/g," ").replace(/\s+/g," ").trim();
