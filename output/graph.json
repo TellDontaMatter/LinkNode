@@ -13,6 +13,10 @@
       "group": 2
     },
     {
+      "id": "Python Integration",
+      "group": 2
+    },
+    {
       "id": "Local AI Implementation",
       "group": 2
     },
@@ -77,6 +81,10 @@
       "group": 2
     },
     {
+      "id": "Qwen_Production_Instruction_Capsule",
+      "group": 1
+    },
+    {
       "id": "Role & Objective",
       "group": 2
     },
@@ -101,8 +109,24 @@
       "group": 2
     },
     {
+      "id": "Starter Prompts",
+      "group": 1
+    },
+    {
+      "id": "Prompt A \u2014 Takeover (paste first)",
+      "group": 2
+    },
+    {
+      "id": "Prompt D \u2014 Type cards (no AI image needed)",
+      "group": 2
+    },
+    {
       "id": "Captions on top",
       "group": 2
+    },
+    {
+      "id": "Claude Takeover Capsule",
+      "group": 1
     },
     {
       "id": "How to take over (instructions for you, the new chat)",
@@ -201,6 +225,10 @@
       "group": 2
     },
     {
+      "id": "Claude Code Cheatsheet - Fixed",
+      "group": 1
+    },
+    {
       "id": "What holds up",
       "group": 2
     },
@@ -219,6 +247,10 @@
     {
       "id": "Links",
       "group": 2
+    },
+    {
+      "id": "EF-01 Claude Code Cheatsheet",
+      "group": 1
     },
     {
       "id": "Hook",
@@ -255,6 +287,10 @@
     {
       "id": "Rows",
       "group": 2
+    },
+    {
+      "id": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "group": 1
     },
     {
       "id": "Your job",
@@ -317,6 +353,10 @@
       "group": 1
     },
     {
+      "id": "Moved to Ollama",
+      "group": 1
+    },
+    {
       "id": "Private Repos Only",
       "group": 1
     },
@@ -333,7 +373,15 @@
       "group": 1
     },
     {
+      "id": "E2E-EXTRACT-SKILL-CANONICAL",
+      "group": 1
+    },
+    {
       "id": "Overview: E2E = Two Parts",
+      "group": 2
+    },
+    {
+      "id": "Part 1: WHAT9 \u2014 Pre-Extract QA Gate",
       "group": 2
     },
     {
@@ -357,11 +405,19 @@
       "group": 2
     },
     {
+      "id": "Part 2: Extract Pipeline",
+      "group": 2
+    },
+    {
       "id": "Non-negotiables",
       "group": 2
     },
     {
       "id": "EXTS \u2014 Source Lock",
+      "group": 2
+    },
+    {
+      "id": "EXTT \u2014 Extract Transcripts",
       "group": 2
     },
     {
@@ -377,6 +433,26 @@
       "group": 2
     },
     {
+      "id": "EXTI \u2014 Extract Intent",
+      "group": 2
+    },
+    {
+      "id": "EXTP \u2014 Extract Prompt Pack",
+      "group": 2
+    },
+    {
+      "id": "EXTA \u2014 Extract Artifacts",
+      "group": 2
+    },
+    {
+      "id": "EXTO \u2014 Extract Out / Shelf",
+      "group": 2
+    },
+    {
+      "id": "Schemas",
+      "group": 2
+    },
+    {
       "id": "EXTS shape",
       "group": 2
     },
@@ -385,7 +461,15 @@
       "group": 2
     },
     {
+      "id": "EXTI JSON fields",
+      "group": 2
+    },
+    {
       "id": "EXTP entry shape",
+      "group": 2
+    },
+    {
+      "id": "<Prompt name>",
       "group": 2
     },
     {
@@ -394,6 +478,10 @@
     },
     {
       "id": "SQL conventions",
+      "group": 2
+    },
+    {
+      "id": "EXTP prompt usage",
       "group": 2
     },
     {
@@ -417,11 +505,19 @@
       "group": 2
     },
     {
+      "id": "E2E-EXTRACT-SKILL-INIT",
+      "group": 1
+    },
+    {
       "id": "What this skill is",
       "group": 2
     },
     {
       "id": "Part 1: WHAT9 \u2014 9 questions (locked)",
+      "group": 2
+    },
+    {
+      "id": "Part 2: Extract pipeline (locked stage order)",
       "group": 2
     },
     {
@@ -509,6 +605,10 @@
       "group": 2
     },
     {
+      "id": "Muse",
+      "group": 1
+    },
+    {
       "id": "How to use this folder",
       "group": 2
     },
@@ -518,6 +618,10 @@
     },
     {
       "id": "Folder Map",
+      "group": 2
+    },
+    {
+      "id": "Scheduling Instructions for Muse",
       "group": 2
     },
     {
@@ -553,6 +657,10 @@
       "group": 1
     },
     {
+      "id": "04_Guru_Master_Integration",
+      "group": 1
+    },
+    {
       "id": "meme_01_local_ai_vs_cloud_privacy",
       "group": 1
     },
@@ -570,6 +678,10 @@
     },
     {
       "id": "meme_05_crdownload_ate_my_repo",
+      "group": 1
+    },
+    {
+      "id": "meme_06_ollama_on_port_11434",
       "group": 1
     },
     {
@@ -623,6 +735,10 @@
     {
       "id": "Threads-specific (short)",
       "group": 2
+    },
+    {
+      "id": "README_MUSE_SCHEDULING",
+      "group": 1
     },
     {
       "id": "short10_01",
@@ -733,6 +849,26 @@
       "group": 2
     },
     {
+      "id": "EXTP-prompts-3DEC2026",
+      "group": 1
+    },
+    {
+      "id": "PROMPT-01: WHAT9 analysis \u2014 data-backed only",
+      "group": 2
+    },
+    {
+      "id": "PROMPT-02: Pronoun / referent clarification",
+      "group": 2
+    },
+    {
+      "id": "PROMPT-03: Single distribution file \u2014 any-tool format",
+      "group": 2
+    },
+    {
+      "id": "PROMPT-04: E2E full run trigger",
+      "group": 2
+    },
+    {
       "id": "EXTS-sources-3DEC2026",
       "group": 1
     },
@@ -747,6 +883,10 @@
     {
       "id": "sprint-run-3DEC2026",
       "group": 1
+    },
+    {
+      "id": "WHAT9 \u2014 Pre-Extract QA Gate",
+      "group": 2
     },
     {
       "id": "Nine Whats \u2014 EXTS Scoping",
@@ -781,6 +921,10 @@
       "group": 2
     },
     {
+      "id": "Gemini",
+      "group": 2
+    },
+    {
       "id": "Memes",
       "group": 2
     },
@@ -797,6 +941,14 @@
       "group": 2
     },
     {
+      "id": "Python",
+      "group": 2
+    },
+    {
+      "id": "Ollama",
+      "group": 2
+    },
+    {
       "id": "GitHub Pages",
       "group": 2
     },
@@ -806,6 +958,10 @@
     },
     {
       "id": "Evidence First",
+      "group": 2
+    },
+    {
+      "id": "CLAUDE.md",
       "group": 2
     },
     {
@@ -837,6 +993,10 @@
     {
       "source": "processed_ProjectAlfa",
       "target": "Project Alpha Overview"
+    },
+    {
+      "source": "processed_ProjectAlfa",
+      "target": "Python Integration"
     },
     {
       "source": "processed_ProjectAlfa",
@@ -895,6 +1055,114 @@
       "target": "What Changed in v2"
     },
     {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Role & Objective"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Project Context"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Operating Rules"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Required Deliverables Package"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Phase 1: Graphic Assets & Stingers"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Phase 2: Short-Form Social Clips (Reels / Shorts)"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Phase 3: Mid-Form & Long-Form Explainers"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Phase 4: Core Pillar Masterclass Videos (8 \u2013 12 min each)"
+    },
+    {
+      "source": "Starter Prompts",
+      "target": "Claude Takeover Capsule"
+    },
+    {
+      "source": "Starter Prompts",
+      "target": "Engine Rule Book"
+    },
+    {
+      "source": "Starter Prompts",
+      "target": "Prompt A \u2014 Takeover (paste first)"
+    },
+    {
+      "source": "Starter Prompts",
+      "target": "Prompt D \u2014 Type cards (no AI image needed)"
+    },
+    {
+      "source": "Starter Prompts",
+      "target": "Captions on top"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Engine Rule Book"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "E2E"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "04 TikTok EP01 Calendar"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "How to take over (instructions for you, the new chat)"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Who and what"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Locked decisions"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Where things live"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Calendar status (EP01: Toys \"R\" Us)"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Art status"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Local generator (Chris's desktop)"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Connections and access"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Open items (do in this order)"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Facts verified (with tiers)"
+    },
+    {
       "source": "E2E",
       "target": "WHAT9"
     },
@@ -904,7 +1172,19 @@
     },
     {
       "source": "E2E",
+      "target": "Claude Takeover Capsule"
+    },
+    {
+      "source": "E2E",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "E2E",
       "target": "What went sideways (so the next chat doesn't repeat it)"
+    },
+    {
+      "source": "04 TikTok EP01 Calendar",
+      "target": "Claude Takeover Capsule"
     },
     {
       "source": "04 TikTok EP01 Calendar",
@@ -947,6 +1227,102 @@
       "target": "Sources"
     },
     {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "Evidence First"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "CLAUDE.md"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "Starter Prompts"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "E2E"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "EF-01 Claude Code Cheatsheet"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "LinkNode"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "PushDeck"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "Claude Takeover Capsule"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "What holds up"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "What was wrong"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "The lesson"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "What I'm adopting"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "Links"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Evidence First"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Claude Code Cheatsheet - Fixed"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Evidence First Content Database"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "PushDeck"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Engine Rule Book"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Hook"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Closer"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Assets"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Claim tiers"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Open"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Links"
+    },
+    {
       "source": "Evidence First Content Database",
       "target": "Evidence First"
     },
@@ -957,6 +1333,10 @@
     {
       "source": "Evidence First Content Database",
       "target": "Engine Rule Book"
+    },
+    {
+      "source": "Evidence First Content Database",
+      "target": "EF-01 Claude Code Cheatsheet"
     },
     {
       "source": "Evidence First Content Database",
@@ -971,8 +1351,64 @@
       "target": "Rows"
     },
     {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "Evidence First"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "EF-01 Claude Code Cheatsheet"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "Your job"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "The story in one paragraph"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "Locked facts (do not change, do not add)"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "Look and rules"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "What to make"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "TikTok (photo post + video cover)"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "X"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "Captions (for Chris to post; don't change facts)"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "Hand back"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "Stop and flag if"
+    },
+    {
+      "source": "PushDeck",
+      "target": "EF-01 Claude Code Cheatsheet"
+    },
+    {
       "source": "PushDeck",
       "target": "Engine Rule Book"
+    },
+    {
+      "source": "PushDeck",
+      "target": "Claude Code Cheatsheet - Fixed"
     },
     {
       "source": "PushDeck",
@@ -991,6 +1427,10 @@
       "target": "LinkNode"
     },
     {
+      "source": "Dropped n8n",
+      "target": "Python"
+    },
+    {
       "source": "Local-First Architecture",
       "target": "decision"
     },
@@ -1000,7 +1440,31 @@
     },
     {
       "source": "Local-First Architecture",
+      "target": "Ollama"
+    },
+    {
+      "source": "Local-First Architecture",
       "target": "Git"
+    },
+    {
+      "source": "Local-First Architecture",
+      "target": "Python"
+    },
+    {
+      "source": "Moved to Ollama",
+      "target": "decision"
+    },
+    {
+      "source": "Moved to Ollama",
+      "target": "LinkNode"
+    },
+    {
+      "source": "Moved to Ollama",
+      "target": "Python"
+    },
+    {
+      "source": "Moved to Ollama",
+      "target": "Ollama"
     },
     {
       "source": "Private Repos Only",
@@ -1029,6 +1493,158 @@
     {
       "source": "Welcome",
       "target": "create a link"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Overview: E2E = Two Parts"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Part 1: WHAT9 \u2014 Pre-Extract QA Gate"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Trigger"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Questions"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Sprint close rule"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Output"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Gate rule"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Part 2: Extract Pipeline"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Non-negotiables"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTS \u2014 Source Lock"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTT \u2014 Extract Transcripts"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Messages"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "user"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "assistant"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTI \u2014 Extract Intent"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTP \u2014 Extract Prompt Pack"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTA \u2014 Extract Artifacts"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTO \u2014 Extract Out / Shelf"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Schemas"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTS shape"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTT shape"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTI JSON fields"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTP entry shape"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "<Prompt name>"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTO table"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "SQL conventions"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "EXTP prompt usage"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Lane table"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Init lock-in block"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "End-of-run checklist"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Success criteria"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Reference paths"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-INIT",
+      "target": "What this skill is"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-INIT",
+      "target": "Part 1: WHAT9 \u2014 9 questions (locked)"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-INIT",
+      "target": "Part 2: Extract pipeline (locked stage order)"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-INIT",
+      "target": "Non-negotiables (identical across all tools)"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-INIT",
+      "target": "How to confirm load"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-INIT",
+      "target": "Adaptability note"
     },
     {
       "source": "BLUEPRINT",
@@ -1083,6 +1699,30 @@
       "target": "Deploy on Vercel"
     },
     {
+      "source": "Muse",
+      "target": "How to use this folder"
+    },
+    {
+      "source": "Muse",
+      "target": "Face Behind The Voice \u2014 LOCKED RULE"
+    },
+    {
+      "source": "Muse",
+      "target": "Folder Map"
+    },
+    {
+      "source": "Muse",
+      "target": "Scheduling Instructions for Muse"
+    },
+    {
+      "source": "Muse",
+      "target": "Project Context (for captions)"
+    },
+    {
+      "source": "Muse",
+      "target": "What to return after scheduling"
+    },
+    {
       "source": "captions",
       "target": "MEMES (Facebook / Instagram / Threads)"
     },
@@ -1135,6 +1775,22 @@
       "target": "Open items carried forward"
     },
     {
+      "source": "EXTP-prompts-3DEC2026",
+      "target": "PROMPT-01: WHAT9 analysis \u2014 data-backed only"
+    },
+    {
+      "source": "EXTP-prompts-3DEC2026",
+      "target": "PROMPT-02: Pronoun / referent clarification"
+    },
+    {
+      "source": "EXTP-prompts-3DEC2026",
+      "target": "PROMPT-03: Single distribution file \u2014 any-tool format"
+    },
+    {
+      "source": "EXTP-prompts-3DEC2026",
+      "target": "PROMPT-04: E2E full run trigger"
+    },
+    {
       "source": "EXTS-sources-3DEC2026",
       "target": "Sources"
     },
@@ -1153,6 +1809,10 @@
     {
       "source": "EXTT-transcript-3DEC2026",
       "target": "assistant"
+    },
+    {
+      "source": "sprint-run-3DEC2026",
+      "target": "WHAT9 \u2014 Pre-Extract QA Gate"
     },
     {
       "source": "sprint-run-3DEC2026",
@@ -1203,6 +1863,10 @@
       "target": "Metricool"
     },
     {
+      "source": "YouTube",
+      "target": "Gemini"
+    },
+    {
       "source": "Memes",
       "target": "Push by PhilC"
     },
@@ -1220,11 +1884,31 @@
     },
     {
       "source": "LinkNode",
+      "target": "Python"
+    },
+    {
+      "source": "LinkNode",
+      "target": "Ollama"
+    },
+    {
+      "source": "LinkNode",
       "target": "GitHub Pages"
+    },
+    {
+      "source": "Knowledge Graph",
+      "target": "Python"
+    },
+    {
+      "source": "Knowledge Graph",
+      "target": "Ollama"
     },
     {
       "source": "Git",
       "target": "GitHub Pages"
+    },
+    {
+      "source": "Ollama",
+      "target": "Python"
     },
     {
       "source": "Face Behind The Voice",
@@ -1236,7 +1920,31 @@
     },
     {
       "source": "processed_ProjectAlfa",
+      "target": "Ollama"
+    },
+    {
+      "source": "processed_ProjectAlfa",
+      "target": "Python"
+    },
+    {
+      "source": "processed_ProjectAlfa",
       "target": "GitHub Pages"
+    },
+    {
+      "source": "ProjectAlfa",
+      "target": "Ollama"
+    },
+    {
+      "source": "ProjectAlfa",
+      "target": "Python"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Ollama"
+    },
+    {
+      "source": "Face Behind The Voice",
+      "target": "Python"
     },
     {
       "source": "Face Behind The Voice",
@@ -1256,6 +1964,102 @@
     },
     {
       "source": "Face Behind The Voice",
+      "target": "Shorts"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Ollama"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Python"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Git"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "GitHub Pages"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "TikTok"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "ElevenLabs"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Memes"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Shorts"
+    },
+    {
+      "source": "Qwen_Production_Instruction_Capsule",
+      "target": "Face Behind The Voice"
+    },
+    {
+      "source": "Starter Prompts",
+      "target": "TikTok"
+    },
+    {
+      "source": "Starter Prompts",
+      "target": "LinkedIn"
+    },
+    {
+      "source": "Starter Prompts",
+      "target": "Canva"
+    },
+    {
+      "source": "Starter Prompts",
+      "target": "Memes"
+    },
+    {
+      "source": "Starter Prompts",
+      "target": "Shorts"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Python"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "TikTok"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "LinkedIn"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "ElevenLabs"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Metricool"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Canva"
+    },
+    {
+      "source": "Claude Takeover Capsule",
+      "target": "Memes"
+    },
+    {
+      "source": "Claude Takeover Capsule",
       "target": "Shorts"
     },
     {
@@ -1288,6 +2092,10 @@
     },
     {
       "source": "Engine Rule Book",
+      "target": "Python"
+    },
+    {
+      "source": "Engine Rule Book",
       "target": "TikTok"
     },
     {
@@ -1307,6 +2115,74 @@
       "target": "Shorts"
     },
     {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "Python"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "Git"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "Claude Code Cheatsheet - Fixed",
+      "target": "Shorts"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Python"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "TikTok"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "LinkedIn"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "ElevenLabs"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Metricool"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Memes"
+    },
+    {
+      "source": "EF-01 Claude Code Cheatsheet",
+      "target": "Shorts"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "Python"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "TikTok"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "Canva"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "Memes"
+    },
+    {
+      "source": "Grok Art Capsule - EF-01 Claude Code Cheatsheet",
+      "target": "Shorts"
+    },
+    {
+      "source": "PushDeck",
+      "target": "Python"
+    },
+    {
       "source": "PushDeck",
       "target": "TikTok"
     },
@@ -1323,8 +2199,44 @@
       "target": "Face Behind The Voice"
     },
     {
+      "source": "Moved to Ollama",
+      "target": "Knowledge Graph"
+    },
+    {
       "source": "Private Repos Only",
       "target": "Knowledge Graph"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Ollama"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Python"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Git"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "Shorts"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-CANONICAL",
+      "target": "E2E"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-INIT",
+      "target": "Python"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-INIT",
+      "target": "Git"
+    },
+    {
+      "source": "E2E-EXTRACT-SKILL-INIT",
+      "target": "E2E"
     },
     {
       "source": "styleguide",
@@ -1339,6 +2251,42 @@
       "target": "Face Behind The Voice"
     },
     {
+      "source": "Muse",
+      "target": "Ollama"
+    },
+    {
+      "source": "Muse",
+      "target": "Python"
+    },
+    {
+      "source": "Muse",
+      "target": "Git"
+    },
+    {
+      "source": "Muse",
+      "target": "GitHub Pages"
+    },
+    {
+      "source": "Muse",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "Muse",
+      "target": "ElevenLabs"
+    },
+    {
+      "source": "Muse",
+      "target": "Memes"
+    },
+    {
+      "source": "Muse",
+      "target": "Shorts"
+    },
+    {
+      "source": "Muse",
+      "target": "Face Behind The Voice"
+    },
+    {
       "source": "long_01",
       "target": "Git"
     },
@@ -1349,6 +2297,14 @@
     {
       "source": "long_01",
       "target": "Face Behind The Voice"
+    },
+    {
+      "source": "long_02",
+      "target": "Ollama"
+    },
+    {
+      "source": "long_02",
+      "target": "Python"
     },
     {
       "source": "long_02",
@@ -1376,6 +2332,14 @@
     },
     {
       "source": "01_LinkNode_Build",
+      "target": "Ollama"
+    },
+    {
+      "source": "01_LinkNode_Build",
+      "target": "Python"
+    },
+    {
+      "source": "01_LinkNode_Build",
       "target": "Knowledge Graph"
     },
     {
@@ -1388,6 +2352,10 @@
     },
     {
       "source": "02_Git_Repo_Build",
+      "target": "Python"
+    },
+    {
+      "source": "02_Git_Repo_Build",
       "target": "Git"
     },
     {
@@ -1400,6 +2368,10 @@
     },
     {
       "source": "03_Git_Hosting",
+      "target": "Python"
+    },
+    {
+      "source": "03_Git_Hosting",
       "target": "Git"
     },
     {
@@ -1415,6 +2387,38 @@
       "target": "Face Behind The Voice"
     },
     {
+      "source": "04_Guru_Master_Integration",
+      "target": "Ollama"
+    },
+    {
+      "source": "04_Guru_Master_Integration",
+      "target": "Python"
+    },
+    {
+      "source": "04_Guru_Master_Integration",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "04_Guru_Master_Integration",
+      "target": "ElevenLabs"
+    },
+    {
+      "source": "04_Guru_Master_Integration",
+      "target": "Memes"
+    },
+    {
+      "source": "04_Guru_Master_Integration",
+      "target": "Face Behind The Voice"
+    },
+    {
+      "source": "meme_01_local_ai_vs_cloud_privacy",
+      "target": "Ollama"
+    },
+    {
+      "source": "meme_01_local_ai_vs_cloud_privacy",
+      "target": "Python"
+    },
+    {
       "source": "meme_01_local_ai_vs_cloud_privacy",
       "target": "Knowledge Graph"
     },
@@ -1425,6 +2429,10 @@
     {
       "source": "meme_01_local_ai_vs_cloud_privacy",
       "target": "Face Behind The Voice"
+    },
+    {
+      "source": "meme_02_your_notes_are_a_graph",
+      "target": "Python"
     },
     {
       "source": "meme_02_your_notes_are_a_graph",
@@ -1440,6 +2448,10 @@
     },
     {
       "source": "meme_03_markdown_is_the_database",
+      "target": "Python"
+    },
+    {
+      "source": "meme_03_markdown_is_the_database",
       "target": "Knowledge Graph"
     },
     {
@@ -1452,6 +2464,10 @@
     },
     {
       "source": "meme_04_git_rm_-r_--cached_",
+      "target": "Python"
+    },
+    {
+      "source": "meme_04_git_rm_-r_--cached_",
       "target": "Knowledge Graph"
     },
     {
@@ -1464,6 +2480,10 @@
     },
     {
       "source": "meme_05_crdownload_ate_my_repo",
+      "target": "Python"
+    },
+    {
+      "source": "meme_05_crdownload_ate_my_repo",
       "target": "Knowledge Graph"
     },
     {
@@ -1473,6 +2493,30 @@
     {
       "source": "meme_05_crdownload_ate_my_repo",
       "target": "Face Behind The Voice"
+    },
+    {
+      "source": "meme_06_ollama_on_port_11434",
+      "target": "Ollama"
+    },
+    {
+      "source": "meme_06_ollama_on_port_11434",
+      "target": "Python"
+    },
+    {
+      "source": "meme_06_ollama_on_port_11434",
+      "target": "Knowledge Graph"
+    },
+    {
+      "source": "meme_06_ollama_on_port_11434",
+      "target": "Memes"
+    },
+    {
+      "source": "meme_06_ollama_on_port_11434",
+      "target": "Face Behind The Voice"
+    },
+    {
+      "source": "meme_07_git_index_limit",
+      "target": "Python"
     },
     {
       "source": "meme_07_git_index_limit",
@@ -1492,6 +2536,10 @@
     },
     {
       "source": "meme_08_own_your_notes",
+      "target": "Python"
+    },
+    {
+      "source": "meme_08_own_your_notes",
       "target": "Knowledge Graph"
     },
     {
@@ -1504,6 +2552,10 @@
     },
     {
       "source": "mid_01",
+      "target": "Python"
+    },
+    {
+      "source": "mid_01",
       "target": "Knowledge Graph"
     },
     {
@@ -1513,6 +2565,10 @@
     {
       "source": "mid_01",
       "target": "Face Behind The Voice"
+    },
+    {
+      "source": "mid_02",
+      "target": "Python"
     },
     {
       "source": "mid_02",
@@ -1528,6 +2584,14 @@
     },
     {
       "source": "mid_03",
+      "target": "Ollama"
+    },
+    {
+      "source": "mid_03",
+      "target": "Python"
+    },
+    {
+      "source": "mid_03",
       "target": "Knowledge Graph"
     },
     {
@@ -1537,6 +2601,14 @@
     {
       "source": "mid_03",
       "target": "Face Behind The Voice"
+    },
+    {
+      "source": "captions",
+      "target": "Ollama"
+    },
+    {
+      "source": "captions",
+      "target": "Python"
     },
     {
       "source": "captions",
@@ -1555,6 +2627,14 @@
       "target": "Face Behind The Voice"
     },
     {
+      "source": "README_MUSE_SCHEDULING",
+      "target": "Python"
+    },
+    {
+      "source": "short10_01",
+      "target": "Python"
+    },
+    {
       "source": "short10_01",
       "target": "Knowledge Graph"
     },
@@ -1573,6 +2653,10 @@
     {
       "source": "short10_01",
       "target": "Face Behind The Voice"
+    },
+    {
+      "source": "short10_02",
+      "target": "Python"
     },
     {
       "source": "short10_02",
@@ -1600,6 +2684,10 @@
     },
     {
       "source": "short10_03",
+      "target": "Python"
+    },
+    {
+      "source": "short10_03",
       "target": "Knowledge Graph"
     },
     {
@@ -1620,6 +2708,14 @@
     },
     {
       "source": "short10_04",
+      "target": "Ollama"
+    },
+    {
+      "source": "short10_04",
+      "target": "Python"
+    },
+    {
+      "source": "short10_04",
       "target": "Knowledge Graph"
     },
     {
@@ -1640,6 +2736,10 @@
     },
     {
       "source": "short10_05",
+      "target": "Python"
+    },
+    {
+      "source": "short10_05",
       "target": "Knowledge Graph"
     },
     {
@@ -1660,6 +2760,10 @@
     },
     {
       "source": "short10_06",
+      "target": "Python"
+    },
+    {
+      "source": "short10_06",
       "target": "Knowledge Graph"
     },
     {
@@ -1680,6 +2784,10 @@
     },
     {
       "source": "short10_07",
+      "target": "Python"
+    },
+    {
+      "source": "short10_07",
       "target": "Knowledge Graph"
     },
     {
@@ -1697,6 +2805,10 @@
     {
       "source": "short10_07",
       "target": "Face Behind The Voice"
+    },
+    {
+      "source": "short10_08",
+      "target": "Python"
     },
     {
       "source": "short10_08",
@@ -1724,6 +2836,10 @@
     },
     {
       "source": "short10_09",
+      "target": "Python"
+    },
+    {
+      "source": "short10_09",
       "target": "Knowledge Graph"
     },
     {
@@ -1744,6 +2860,10 @@
     },
     {
       "source": "short30_01",
+      "target": "Python"
+    },
+    {
+      "source": "short30_01",
       "target": "Git"
     },
     {
@@ -1760,6 +2880,10 @@
     },
     {
       "source": "short30_02",
+      "target": "Python"
+    },
+    {
+      "source": "short30_02",
       "target": "Knowledge Graph"
     },
     {
@@ -1776,6 +2900,14 @@
     },
     {
       "source": "short30_03",
+      "target": "Ollama"
+    },
+    {
+      "source": "short30_03",
+      "target": "Python"
+    },
+    {
+      "source": "short30_03",
       "target": "Knowledge Graph"
     },
     {
@@ -1789,6 +2921,10 @@
     {
       "source": "short30_03",
       "target": "Shorts"
+    },
+    {
+      "source": "stinger_01",
+      "target": "Ollama"
     },
     {
       "source": "stinger_01",
@@ -1849,6 +2985,10 @@
     {
       "source": "stinger_05",
       "target": "Face Behind The Voice"
+    },
+    {
+      "source": "stinger_06",
+      "target": "Ollama"
     },
     {
       "source": "stinger_06",
@@ -1896,11 +3036,27 @@
     },
     {
       "source": "EXTO-shelf-3DEC2026",
+      "target": "Python"
+    },
+    {
+      "source": "EXTO-shelf-3DEC2026",
       "target": "LinkedIn"
     },
     {
       "source": "EXTO-shelf-3DEC2026",
       "target": "E2E"
+    },
+    {
+      "source": "EXTP-prompts-3DEC2026",
+      "target": "Python"
+    },
+    {
+      "source": "EXTP-prompts-3DEC2026",
+      "target": "E2E"
+    },
+    {
+      "source": "EXTS-sources-3DEC2026",
+      "target": "Python"
     },
     {
       "source": "EXTS-sources-3DEC2026",
@@ -1912,7 +3068,15 @@
     },
     {
       "source": "EXTT-transcript-3DEC2026",
+      "target": "Python"
+    },
+    {
+      "source": "EXTT-transcript-3DEC2026",
       "target": "E2E"
+    },
+    {
+      "source": "sprint-run-3DEC2026",
+      "target": "Python"
     },
     {
       "source": "sprint-run-3DEC2026",
