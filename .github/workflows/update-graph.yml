@@ -1,0 +1,54 @@
+name: Update LinkNode Graph
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'notes/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run build_graph.py
+        run: python build_graph.py
+
+      - name: Inject graph data into index.html
+        run: |
+          python - <<'EOF'
+          import json, re, pathlib
+
+          graph_path = pathlib.Path("output/graph.json")
+          html_path  = pathlib.Path("index.html")
+
+          graph_raw  = graph_path.read_text(encoding="utf-8").strip()
+          # Escape </script> closers inside the JSON
+          embedded   = graph_raw.replace("</", "<\\/")
+
+          html       = html_path.read_text(encoding="utf-8")
+          new_script = f'<script id="__gd">window.__G={embedded}</script>'
+          pattern    = r'(?s)<script id="__gd">window\.__G=\{.*?\}</script>'
+          html_new   = re.sub(pattern, new_script, html)
+          html_path.write_text(html_new, encoding="utf-8")
+
+          g = json.loads(graph_raw)
+          print(f"Injected {len(g.get('nodes', []))} nodes into index.html")
+          EOF
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add output/graph.json index.html
+          git diff --staged --quiet || git commit -m "Auto-update LinkNode graph [skip ci]"
+          git push
